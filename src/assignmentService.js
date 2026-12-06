@@ -16,6 +16,13 @@ export class AssignmentService {
     }
 
     addAssignment({ title, course, date }) {
+        if (!title || !title.trim()) {
+            throw new Error('Assignment title is required.');
+        }
+        if (!date) {
+            throw new Error('Assignment due date is required.');
+        }
+
         const newAssignment = {
             id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
             title: title.trim(),
@@ -42,7 +49,7 @@ export class AssignmentService {
         const initialLength = this.assignments.length;
         this.assignments = this.assignments.filter((item) => item.id !== id);
         if (this.assignments.length === initialLength) {
-            return false; // Non-existent ID safely ignored
+            return false;
         }
         this.storage.save(this.assignments);
         return true;

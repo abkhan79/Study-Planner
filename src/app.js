@@ -13,6 +13,16 @@ const dateError = document.getElementById('dateError');
 const progressFill = document.getElementById('progressFill');
 const progressText = document.getElementById('progressText');
 
+function getTodayISO() {
+    const now = new Date();
+    const offsetMs = now.getTimezoneOffset() * 60000;
+    return new Date(now.getTime() - offsetMs).toISOString().split('T')[0];
+}
+
+if (dueDateInput) {
+    dueDateInput.min = getTodayISO();
+}
+
 export function renderDashboard() {
     const { completedCount, totalCount, percentage } = service.calculateProgress();
     progressFill.style.width = `${percentage}%`;
@@ -20,6 +30,18 @@ export function renderDashboard() {
 
     const sorted = service.getAllSorted();
     tableBody.innerHTML = '';
+
+    if (sorted.length === 0) {
+        const emptyRow = document.createElement('tr');
+        const emptyCell = document.createElement('td');
+        emptyCell.colSpan = 5;
+        emptyCell.textContent = 'No upcoming assignments yet. Add one above!';
+        emptyCell.style.textAlign = 'center';
+        emptyCell.style.color = '#666';
+        emptyRow.appendChild(emptyCell);
+        tableBody.appendChild(emptyRow);
+        return;
+    }
 
     sorted.forEach((item) => {
         const row = document.createElement('tr');
@@ -82,17 +104,10 @@ form.addEventListener('submit', (e) => {
         dateError.innerText = 'Please select a date.';
         dateError.style.display = 'block';
         isValid = false;
-    } else {
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-        const selectedDate = new Date(dateValue);
-        selectedDate.setMinutes(selectedDate.getMinutes() + selectedDate.getTimezoneOffset());
-
-        if (selectedDate < today) {
-            dateError.innerText = 'Due date cannot be in the past.';
-            dateError.style.display = 'block';
-            isValid = false;
-        }
+    } else if (dateValue < getTodayISO()) {
+        dateError.innerText = 'Due date cannot be in the past.';
+        dateError.style.display = 'block';
+        isValid = false;
     }
 
     if (isValid) {
@@ -103,6 +118,7 @@ form.addEventListener('submit', (e) => {
         });
         renderDashboard();
         form.reset();
+        dueDateInput.min = getTodayISO();
     }
 });
 

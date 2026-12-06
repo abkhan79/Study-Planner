@@ -4,8 +4,13 @@ export class LocalStorageAdapter {
     }
 
     load() {
-        const raw = localStorage.getItem(this.key);
-        return raw ? JSON.parse(raw) : [];
+        try {
+            const raw = localStorage.getItem(this.key);
+            return raw ? JSON.parse(raw) : [];
+        } catch (error) {
+            console.error('Failed to parse assignments from localStorage:', error);
+            return [];
+        }
     }
 
     save(items) {

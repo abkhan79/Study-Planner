@@ -9,6 +9,37 @@ function createMockStorage(initial = []) {
     };
 }
 
+describe('US-01 & US-02: AssignmentService - Creation, Validation & Sorting', () => {
+    it('adds a valid assignment and defaults empty course names to N/A', () => {
+        const service = new AssignmentService(createMockStorage());
+        const item = service.addAssignment({
+            title: '  Final Reflection  ',
+            course: '',
+            date: '2026-12-10'
+        });
+
+        expect(item.title).toBe('Final Reflection');
+        expect(item.course).toBe('N/A');
+        expect(item.completed).toBe(false);
+    });
+
+    it('throws an error when title or due date is missing', () => {
+        const service = new AssignmentService(createMockStorage());
+        expect(() => service.addAssignment({ title: '   ', course: 'CS 319', date: '2026-12-10' })).toThrow();
+        expect(() => service.addAssignment({ title: 'Valid Title', course: 'CS 319', date: '' })).toThrow();
+    });
+
+    it('sorts assignments chronologically by earliest due date first', () => {
+        const service = new AssignmentService(createMockStorage());
+        service.addAssignment({ title: 'Later Task', course: 'CS 319', date: '2026-12-20' });
+        service.addAssignment({ title: 'Earliest Task', course: 'CS 319', date: '2026-12-08' });
+        service.addAssignment({ title: 'Middle Task', course: 'CS 319', date: '2026-12-14' });
+
+        const sorted = service.getAllSorted();
+        expect(sorted.map((a) => a.title)).toEqual(['Earliest Task', 'Middle Task', 'Later Task']);
+    });
+});
+
 describe('US-03: AssignmentService - Mark Complete', () => {
     it('toggles an assignment from Pending (false) to Completed (true) and back', () => {
         const service = new AssignmentService(createMockStorage());

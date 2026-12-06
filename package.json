@@ -1,23 +1,23 @@
 {
   "name": "study-planner",
   "version": "1.0.0",
-  "description": "* **Name:** Aliya Khan * **Course:** CS 319 / Project Assignment",
-  "main": "index.js",
+  "description": "Study Planner Dashboard - Final Release (CS 319)",
+  "main": "src/app.js",
   "scripts": {
     "test": "vitest run"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/abkhan79/Study-Planner.git"
+    "url": "git+https://github.com"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": ["study-planner", "dashboard", "javascript", "solid"],
+  "author": "Aliya Khan",
   "license": "ISC",
   "type": "module",
   "bugs": {
-    "url": "https://github.com/abkhan79/Study-Planner/issues"
+    "url": "https://github.com"
   },
-  "homepage": "https://github.com/abkhan79/Study-Planner#readme",
+  "homepage": "https://github.com",
   "devDependencies": {
     "vitest": "^5.1.1"
   }
