@@ -1,9 +1,9 @@
 name: Study Planner CI
 on:
   push:
-    branches: [ main ]
+    branches: [ public, main ]
   pull_request:
-    branches: [ main ]
+    branches: [ public, main ]
 
 jobs:
   test:

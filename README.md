@@ -3,7 +3,7 @@
 ## 👤 Developer Information
 * **Name:** Aliya Khan
 * **Course:** CS 319 / Project Assignment
-* **Repository:** https://github.com
+* **Repository:** https://github.com/abkhan79/Study-Planner
 
 ## 🛠️ Technologies Used
 * **Frontend UI Layout:** HTML5, CSS3
